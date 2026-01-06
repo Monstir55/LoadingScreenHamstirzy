@@ -1,0 +1,149 @@
+--// HamstirzyScripts Loader (FINAL WITH PROGRESS BAR)
+--// Made by Hamstirzy
+
+local Players = game:GetService("Players")
+local Player = Players.LocalPlayer
+local PlayerGui = Player:WaitForChild("PlayerGui")
+
+pcall(function()
+	PlayerGui.HamstirzyLoader:Destroy()
+end)
+
+-- ScreenGui
+local gui = Instance.new("ScreenGui")
+gui.Name = "HamstirzyLoader"
+gui.Parent = PlayerGui
+gui.ResetOnSpawn = false
+
+-- Main Frame
+local main = Instance.new("Frame")
+main.Parent = gui
+main.Size = UDim2.new(0, 500, 0, 320)
+main.Position = UDim2.new(0.5, -250, 0.5, -160)
+main.BackgroundColor3 = Color3.fromRGB(15, 15, 15)
+main.BorderSizePixel = 0
+
+Instance.new("UICorner", main).CornerRadius = UDim.new(0, 18)
+
+------------------------------------------------
+-- SCRIPT TUTORIAL BUTTON
+------------------------------------------------
+local tutorial = Instance.new("TextButton")
+tutorial.Parent = main
+tutorial.Size = UDim2.new(1, -20, 0, 30)
+tutorial.Position = UDim2.new(0, 10, 0, 10)
+tutorial.BackgroundColor3 = Color3.fromRGB(35, 35, 35)
+tutorial.Text = "Script tutorial (CLICK)"
+tutorial.Font = Enum.Font.Gotham
+tutorial.TextSize = 16
+tutorial.TextColor3 = Color3.fromRGB(255, 255, 255)
+tutorial.AutoButtonColor = false
+
+Instance.new("UICorner", tutorial).CornerRadius = UDim.new(0, 8)
+
+------------------------------------------------
+-- TUTORIAL TEXT
+------------------------------------------------
+local tip = Instance.new("TextLabel")
+tip.Parent = main
+tip.Size = UDim2.new(1, -30, 0, 150)
+tip.Position = UDim2.new(0, 15, 0, 50)
+tip.BackgroundColor3 = Color3.fromRGB(25, 25, 25)
+tip.TextWrapped = true
+tip.TextXAlignment = Enum.TextXAlignment.Left
+tip.TextYAlignment = Enum.TextYAlignment.Top
+tip.Font = Enum.Font.Gotham
+tip.TextSize = 14
+tip.TextColor3 = Color3.fromRGB(230, 230, 230)
+tip.Visible = false
+tip.Text = [[If your script is not working
+
+Check your Private Server Link.
+Maybe it's expired or you are on a different server
+than the one you put in the Private Server link.
+
+This Script Is Made By Hamstirzy
+Enjoy this script!]]
+
+Instance.new("UICorner", tip).CornerRadius = UDim.new(0, 10)
+
+tutorial.MouseButton1Click:Connect(function()
+	tip.Visible = not tip.Visible
+end)
+
+------------------------------------------------
+-- TITLE
+------------------------------------------------
+local title = Instance.new("TextLabel")
+title.Parent = main
+title.Size = UDim2.new(1, 0, 0, 40)
+title.Position = UDim2.new(0, 0, 0, 215)
+title.BackgroundTransparency = 1
+title.Text = "Loading HamstirzyScripts"
+title.Font = Enum.Font.GothamBold
+title.TextSize = 20
+title.TextColor3 = Color3.fromRGB(255, 255, 255)
+
+------------------------------------------------
+-- SOCIALS
+------------------------------------------------
+local socials = Instance.new("TextLabel")
+socials.Parent = main
+socials.Size = UDim2.new(1, 0, 0, 30)
+socials.Position = UDim2.new(0, 0, 0, 245)
+socials.BackgroundTransparency = 1
+socials.Text = "Tiktok: Hamstirzy | YT: MonstirOnTop"
+socials.Font = Enum.Font.Gotham
+socials.TextSize = 14
+socials.TextColor3 = Color3.fromRGB(255, 80, 80)
+
+------------------------------------------------
+-- PERCENT TEXT
+------------------------------------------------
+local percentText = Instance.new("TextLabel")
+percentText.Parent = main
+percentText.Size = UDim2.new(1, 0, 0, 30)
+percentText.Position = UDim2.new(0, 0, 0, 165)
+percentText.BackgroundTransparency = 1
+percentText.Text = "Loading... 1%"
+percentText.Font = Enum.Font.Gotham
+percentText.TextSize = 18
+percentText.TextColor3 = Color3.fromRGB(200, 200, 200)
+
+------------------------------------------------
+-- PROGRESS BAR
+------------------------------------------------
+local barBG = Instance.new("Frame")
+barBG.Parent = main
+barBG.Size = UDim2.new(1, -60, 0, 16)
+barBG.Position = UDim2.new(0, 30, 0, 195)
+barBG.BackgroundColor3 = Color3.fromRGB(40, 40, 40)
+barBG.BorderSizePixel = 0
+
+Instance.new("UICorner", barBG).CornerRadius = UDim.new(0, 8)
+
+local barFill = Instance.new("Frame")
+barFill.Parent = barBG
+barFill.Size = UDim2.new(0, 0, 1, 0)
+barFill.Position = UDim2.new(0, 0, 0, 0)
+barFill.BackgroundColor3 = Color3.fromRGB(255, 70, 70)
+barFill.BorderSizePixel = 0
+
+Instance.new("UICorner", barFill).CornerRadius = UDim.new(0, 8)
+
+------------------------------------------------
+-- 3 MINUTE LOADING (180s → 1–100%)
+------------------------------------------------
+task.spawn(function()
+	local totalSeconds = 180
+
+	for i = 1, 100 do
+		percentText.Text = "Loading... "..i.."%"
+		barFill.Size = UDim2.new(i / 100, 0, 1, 0)
+		task.wait(totalSeconds / 100) -- 1.8s per %
+	end
+
+	percentText.Text = "Loaded!"
+	task.wait(1)
+	gui:Destroy()
+end)
